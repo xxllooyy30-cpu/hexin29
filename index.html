@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合鑫紙業 | 專業金紙香燭批發零售</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#C5A880',
+                            light: '#F9F6F0',
+                            dark: '#9A7B4F',
+                            accent: '#D4AF37',
+                            hover: '#B8986D'
+                        },
+                        obsidian: {
+                            DEFAULT: '#121212',
+                            light: '#1E1E1E',
+                            card: '#18181B',
+                            hover: '#262626'
+                        },
+                        korean: {
+                            bg: '#FAFAFA',
+                            card: '#FFFFFF',
+                            text: '#121212',
+                            muted: '#71717A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAFAFA;
+            color: #121212;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 240px;
+        }
+        @media (min-width: 640px) { .carousel-container { height: 340px; } }
+        @media (min-width: 1024px) { .carousel-container { height: 420px; } }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            height: 100%;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background: #FFFFFF;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.12);
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        /* Backdrop Overlay */
+        .custom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 40;
+        }
+        .custom-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A1A1AA;
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Dot Indicator Active */
+        .img-dot.active {
+            background-color: #D4AF37;
+            width: 16px;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen text-neutral-800 bg-[#FAFAFA]">
+
+    <!-- Announcement Bar -->
+    <div class="bg-obsidian text-gold-light text-[11px] sm:text-xs py-2.5 px-4 text-center tracking-[0.2em] font-light flex items-center justify-center space-x-2 border-b border-neutral-800">
+        <i class="fa-solid fa-sparkles text-gold text-[10px]"></i>
+        <span>嚴選高品質金紙香燭・誠心傳承傳統禮俗</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/90 backdrop-blur-md text-neutral-900 sticky top-0 z-30 border-b border-neutral-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Brand Title -->
+                <div id="brandLogo" class="flex items-center group select-none cursor-pointer" title="合鑫紙業">
+                    <div class="flex flex-col space-y-1">
+                        <span class="font-normal text-xl sm:text-2xl tracking-[0.25em] text-obsidian">合鑫紙業</span>
+                        <span class="text-[9px] text-neutral-400 font-light tracking-[0.35em] uppercase font-serif mt-1">HEXIN PAPER CO.</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Cart Trigger Button -->
+                    <button id="cartBtn" class="relative p-2.5 text-obsidian hover:text-gold transition rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cartCount" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-red-500 border-2 border-white rounded-full transition-transform shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Announcement Carousel -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-6">
+        <div class="carousel-container rounded-3xl shadow-sm border border-neutral-200/80 overflow-hidden bg-white">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Slides dynamically rendered by JS -->
+            </div>
+
+            <!-- Carousel Nav Buttons -->
+            <button id="prevSlide" aria-label="Previous Slide" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80 hover:bg-white text-obsidian w-10 h-10 rounded-full shadow-md transition flex items-center justify-center backdrop-blur-md z-10 border border-neutral-200">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button id="nextSlide" aria-label="Next Slide" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80 hover:bg-white text-obsidian w-10 h-10 rounded-full shadow-md transition flex items-center justify-center backdrop-blur-md z-10 border border-neutral-200">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <!-- Indicators -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10" id="carouselIndicators"></div>
+        </div>
+    </section>
+
+    <!-- 🗓️ Worship Calendar / Lunar Reminders -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+        <div class="bg-gradient-to-r from-obsidian via-obsidian-light to-neutral-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-gold/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-gold/20 text-gold rounded-2xl flex items-center justify-center border border-gold/40 flex-shrink-0 text-xl">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-gold text-obsidian text-[10px] font-medium px-2.5 py-0.5 rounded-full uppercase tracking-wider">拜拜農民曆提醒</span>
+                        <span class="text-xs text-gold font-light" id="calendarLunarDate">即將到來民俗節日</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-normal tracking-wider mt-1 text-white" id="calendarEventName">🌾 近期重要祭拜：初一十五 / 初二十六 祈福敬拜</h3>
+                </div>
+            </div>
+            <button id="calendarBtn" onclick="onCalendarBtnClick()" class="bg-gold hover:bg-gold-hover text-obsidian font-medium text-xs px-5 py-2.5 rounded-full tracking-widest transition flex items-center space-x-2 flex-shrink-0">
+                <i class="fa-solid fa-basket-shopping text-xs"></i>
+                <span id="calendarBtnText">一鍵看適合套組</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Floating Quick Action Dock -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-2.5">
+        <a href="https://maps.app.goo.gl/y8xno7o9yYi8muE68" target="_blank" rel="noopener noreferrer" title="Google Maps 導航" class="w-11 h-11 bg-white hover:bg-gold text-gold hover:text-white rounded-full shadow-lg border border-neutral-200 transition transform hover:scale-110 flex items-center justify-center">
+            <i class="fa-solid fa-location-dot text-base"></i>
+        </a>
+        <a href="tel:052200031" title="撥打門店電話" class="w-11 h-11 bg-white hover:bg-gold text-obsidian hover:text-white rounded-full shadow-lg border border-neutral-200 transition transform hover:scale-110 flex items-center justify-center">
+            <i class="fa-solid fa-phone text-base"></i>
+        </a>
+        <a href="https://lin.ee/TMJ9dym" target="_blank" rel="noopener noreferrer" title="官方 LINE 專員" class="w-11 h-11 bg-[#00B900] hover:bg-[#009900] text-white rounded-full shadow-lg transition transform hover:scale-110 flex items-center justify-center">
+            <i class="fa-brands fa-line text-xl"></i>
+        </a>
+        <button id="cartBtnFloating" title="查看購物車" class="relative bg-obsidian hover:bg-black text-gold w-12 h-12 rounded-full shadow-xl hover:shadow-2xl border border-gold/40 transition-all duration-300 transform hover:scale-110 active:scale-95 flex items-center justify-center">
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <span id="cartCountFloating" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-red-500 border-2 border-white rounded-full shadow-sm transition-transform">0</span>
+        </button>
+    </div>
+
+    <!-- Main Content Section -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 py-12 max-w-6xl">
+        <!-- 商品詢價教學 -->
+        <div class="mb-12 max-w-4xl mx-auto text-center space-y-3">
+            <span class="text-[11px] font-medium tracking-[0.3em] text-gold uppercase block">INQUIRY GUIDE</span>
+            <h2 class="text-xl sm:text-2xl font-normal text-obsidian tracking-[0.25em]">商品詢價教學</h2>
+            <div class="w-10 h-[1.5px] bg-gold mx-auto opacity-80 mb-5"></div>
+            
+            <!-- 4-Step Order Process Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 text-xs text-neutral-700 font-light">
+                <div class="bg-white p-3.5 rounded-2xl border border-neutral-200/80 shadow-sm flex items-center space-x-2.5 justify-start text-left">
+                    <div class="w-6 h-6 rounded-full bg-obsidian/10 text-gold-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-cart-plus text-xs"></i>
+                    </div>
+                    <span class="tracking-wider text-[11px] sm:text-xs text-left">選購商品加入購物車</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-neutral-200/80 shadow-sm flex items-center space-x-2.5 justify-start text-left">
+                    <div class="w-6 h-6 rounded-full bg-obsidian/10 text-gold-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-file-invoice text-xs"></i>
+                    </div>
+                    <span class="tracking-wider text-[11px] sm:text-xs text-left">一鍵自動產生訂單</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-neutral-200/80 shadow-sm flex items-center space-x-2.5 justify-start text-left">
+                    <div class="w-6 h-6 rounded-full bg-obsidian/10 text-gold-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-brands fa-line text-xs"></i>
+                    </div>
+                    <span class="tracking-wider text-[11px] sm:text-xs text-left">複製傳送至官方 LINE</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-neutral-200/80 shadow-sm flex items-center space-x-2.5 justify-start text-left">
+                    <div class="w-6 h-6 rounded-full bg-obsidian/10 text-gold-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-comments-dollar text-xs"></i>
+                    </div>
+                    <span class="tracking-wider text-[11px] sm:text-xs text-left">由專員為您報價</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 精選商品 CATALOG Title -->
+        <div class="text-center mb-8 space-y-2">
+            <span class="text-[11px] font-medium tracking-[0.3em] text-gold uppercase block">PREMIUM COLLECTION</span>
+            <h1 class="text-2xl sm:text-3xl font-normal text-obsidian tracking-[0.25em]">精選商品 CATALOG</h1>
+            <div class="w-12 h-[1.5px] bg-obsidian mx-auto my-3 opacity-80"></div>
+        </div>
+
+        <!-- Real-time Keyword Search Bar -->
+        <div class="max-w-md mx-auto mb-6 relative">
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 text-neutral-400 text-xs"></i>
+                <input type="text" id="searchInput" placeholder="搜尋關鍵字（例如：土地公、沉香、普渡、刈金...）" 
+                    class="w-full pl-10 pr-10 py-3 rounded-full border border-neutral-200 bg-white text-xs tracking-wider focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian transition shadow-sm">
+                <button id="clearSearchBtn" class="absolute right-4 text-neutral-400 hover:text-obsidian hidden text-xs">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Category Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="categoryContainer">
+            <!-- Categories rendered via JS -->
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Products rendered via JS -->
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-obsidian text-neutral-400 py-16 mt-20 border-t border-neutral-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Brand Column -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-4">
+                <div class="flex items-center space-x-3">
+                    <span class="text-white text-xl font-normal tracking-[0.2em]">合鑫紙業</span>
+                </div>
+                <p class="text-xs font-light leading-relaxed text-neutral-400 max-w-xs tracking-wide">
+                    專營高品質環保金紙、各式香燭與節慶拜拜套組。秉持傳統誠意，融合當代簡潔質感，用心服務每一位顧客。
+                </p>
+            </div>
+
+            <!-- Contact & Navigation Info -->
+            <div class="flex flex-col space-y-4 items-center md:items-start font-light text-xs tracking-wider text-center md:text-left">
+                <h4 class="text-white font-medium text-sm tracking-[0.2em] border-b border-neutral-800 pb-2 w-full text-center md:text-left">門店資訊</h4>
+                <a href="https://maps.app.goo.gl/y8xno7o9yYi8muE68" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-start group space-x-3">
+                    <i class="fa-solid fa-location-dot mt-0.5 text-gold group-hover:text-white transition text-sm"></i>
+                    <span class="text-neutral-300 group-hover:text-white leading-relaxed">
+                        嘉義縣民雄鄉山中村牛斗山1鄰15號<br>
+                        <span class="text-[10px] text-gold/90 font-light block mt-0.5"><i class="fa-solid fa-diamond-turn-right text-[9px] mr-1"></i>點擊開啟 Google Maps 導航</span>
+                    </span>
+                </a>
+                <a href="tel:052200031" class="hover:text-gold transition flex items-center group space-x-3 text-neutral-300">
+                    <i class="fa-solid fa-phone text-gold group-hover:text-white transition text-sm"></i>
+                    <span class="group-hover:text-white">05-2200031 (點擊撥打電話)</span>
+                </a>
+                <div class="flex items-center space-x-3 text-neutral-300">
+                    <i class="fa-solid fa-clock text-gold text-sm"></i>
+                    <span>08:00 - 20:00 (週日公休)</span>
+                </div>
+            </div>
+
+            <!-- LINE CTA Column -->
+            <div class="flex flex-col items-center md:items-end justify-center space-y-4 text-center md:text-right">
+                <a href="https://lin.ee/TMJ9dym" target="_blank" rel="noopener noreferrer" class="bg-[#00B900] hover:bg-[#009900] text-white font-medium text-xs sm:text-sm py-3.5 px-7 rounded-full shadow-lg flex items-center transition transform hover:-translate-y-0.5 tracking-widest">
+                    <i class="fa-brands fa-line text-xl mr-2.5"></i> 加入官方 LINE 訂購
+                </a>
+                <span class="text-[10px] text-neutral-500 font-light tracking-wider">官方 LINE ID: @396qdcgq</span>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="border-t border-neutral-800/80 mt-12 pt-6 text-center text-[10px] sm:text-xs text-neutral-500 font-light tracking-widest flex items-center justify-center space-x-1.5">
+                <button id="adminBtnHidden" class="text-neutral-500 hover:text-gold transition-colors duration-200 select-none cursor-pointer focus:outline-none" title="管理員登入">⚙️</button>
+                <span>&copy; 2026 HEXIN PAPER CO. ALL RIGHTS RESERVED. 合鑫紙業 版權所有</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay & Side Drawer -->
+    <div id="customOverlay" class="custom-overlay"></div>
+    
+    <div id="cartDrawer" class="cart-drawer">
+        <!-- Drawer Header -->
+        <div class="bg-obsidian text-white p-5 flex justify-between items-center shadow-md border-b border-neutral-800">
+            <h2 class="text-sm font-medium tracking-[0.2em] flex items-center text-gold">
+                <i class="fa-solid fa-bag-shopping text-gold mr-2.5 text-base"></i>您的購物車
+            </h2>
+            <button id="closeCart" class="text-neutral-400 hover:text-white p-1 transition" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items Scroll Area -->
+        <div id="cartItems" class="flex-grow overflow-y-auto p-5 space-y-4">
+            <div class="text-center text-neutral-400 my-20 space-y-3" id="emptyCartMsg">
+                <i class="fa-solid fa-basket-shopping text-5xl text-neutral-200"></i>
+                <p class="font-light text-xs tracking-wider">購物車內目前沒有商品</p>
+            </div>
+        </div>
+
+        <!-- Drawer Footer / Checkout -->
+        <div class="p-6 bg-white border-t border-neutral-100 shadow-[0_-10px_25px_rgba(0,0,0,0.03)] space-y-3">
+            <div class="flex justify-between items-center text-obsidian">
+                <span class="tracking-widest text-xs uppercase font-medium text-neutral-500">價格計算</span>
+                <span class="text-gold-dark text-xs font-medium tracking-wide">由官方 LINE 客服專屬報價</span>
+            </div>
+            
+            <button id="checkoutBtn" disabled class="w-full bg-obsidian hover:bg-black text-white font-medium text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex justify-center items-center transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed tracking-widest border border-neutral-800 group">
+                <i class="fa-brands fa-line text-lg mr-2 text-[#00B900] group-hover:scale-110 transition"></i>
+                複製詢價清單並傳送至 LINE
+            </button>
+            
+            <p class="text-[10px] text-center text-neutral-400 font-light tracking-wider">
+                <i class="fa-solid fa-circle-info mr-1 text-gold"></i>點擊將自動複製選購項目，並開啟 LINE 發送給專人為您核算與報價
+            </p>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Viewing Modal -->
+    <div id="lightboxModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex-col items-center justify-center p-4">
+        <button id="closeLightbox" class="absolute top-5 right-5 text-white/80 hover:text-white p-2 text-2xl transition z-10" aria-label="Close Preview">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="relative max-w-4xl max-h-[85vh] w-full flex items-center justify-center overflow-hidden">
+            <img id="lightboxImg" src="" alt="Enlarged product image" class="max-w-full max-h-[80vh] object-contain rounded-xl transition-all duration-300">
+            <button id="lightboxPrev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-white/20">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="lightboxNext" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition border border-white/20">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="mt-4 flex items-center space-x-4 text-white/70 text-xs font-light">
+            <span id="lightboxCaption" class="tracking-widest"></span>
+            <button id="toggleFitBtn" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-full border border-white/20 transition text-[11px]">
+                <i class="fa-solid fa-expand mr-1"></i>切換視角 (Fit)
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Password Verification Modal -->
+    <div id="adminAuthModal" class="fixed inset-0 bg-obsidian/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl border border-neutral-200 transform transition-all text-center">
+            <div class="w-12 h-12 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto border border-gold/30">
+                <i class="fa-solid fa-lock text-xl"></i>
+            </div>
+            <h3 class="text-sm font-medium text-obsidian tracking-wider">管理員身份驗證</h3>
+            <p class="text-xs text-neutral-400 font-light">請輸入後台管理密碼以繼續操作</p>
+            <form id="adminAuthForm" class="space-y-3">
+                <div>
+                    <input type="password" id="adminPasswordInput" placeholder="請輸入密碼" required class="w-full border border-neutral-200 rounded-xl p-3 text-center focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs tracking-widest">
+                    <p id="adminAuthError" class="text-[11px] text-red-500 mt-1 hidden">密碼不正確，請重新輸入</p>
+                </div>
+                <div class="flex space-x-2 pt-1">
+                    <button type="button" id="closeAdminAuth" class="w-1/2 bg-neutral-100 hover:bg-neutral-200 text-neutral-600 font-medium text-xs py-3 rounded-xl transition">取消</button>
+                    <button type="submit" class="w-1/2 bg-obsidian hover:bg-black text-gold font-medium text-xs py-3 rounded-xl transition shadow-md border border-gold/20">驗證登入</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Management Modal -->
+    <div id="adminModal" class="fixed inset-0 bg-obsidian/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-neutral-200">
+            <!-- Modal Header -->
+            <div class="bg-obsidian text-white p-5 flex justify-between items-center border-b border-neutral-800">
+                <h2 class="text-sm font-medium tracking-[0.2em] text-gold flex items-center">
+                    <i class="fa-solid fa-sliders mr-2.5"></i>合鑫紙業 - 後台管理系統
+                </h2>
+                <button id="closeAdmin" class="text-neutral-400 hover:text-white transition p-1" aria-label="Close Admin">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="flex border-b border-neutral-200 bg-neutral-50 px-6 pt-3 space-x-2 text-xs font-medium overflow-x-auto">
+                <button id="tabProdBtn" onclick="switchAdminTab('products')" class="px-4 py-2.5 rounded-t-xl bg-white border-t border-x border-neutral-200 text-obsidian tracking-wider whitespace-nowrap">
+                    <i class="fa-solid fa-box-open mr-1.5 text-gold"></i>商品管理
+                </button>
+                <button id="tabSlideBtn" onclick="switchAdminTab('slides')" class="px-4 py-2.5 rounded-t-xl text-neutral-400 hover:text-obsidian tracking-wider whitespace-nowrap">
+                    <i class="fa-solid fa-images mr-1.5 text-gold"></i>輪播與農民曆設定
+                </button>
+                <button id="tabToolsBtn" onclick="switchAdminTab('tools')" class="px-4 py-2.5 rounded-t-xl text-neutral-400 hover:text-obsidian tracking-wider whitespace-nowrap">
+                    <i class="fa-solid fa-calculator mr-1.5 text-gold"></i>報價試算與備份
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto flex-grow text-xs sm:text-sm font-light text-neutral-600 space-y-6">
+                
+                <!-- TAB 1: Product Management -->
+                <div id="adminTabProducts" class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 border-b border-neutral-200 pb-2">
+                            <h3 id="formTitle" class="font-medium text-obsidian text-base tracking-wider">新增 / 上架商品</h3>
+                            <button id="cancelEditBtn" type="button" class="text-neutral-400 hover:text-red-500 text-xs hidden flex items-center space-x-1 transition">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>取消編輯</span>
+                            </button>
+                        </div>
+
+                        <form id="addProductForm" class="space-y-4">
+                            <input type="hidden" id="editingProdId" value="">
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">商品名稱</label>
+                                    <input type="text" id="pName" required placeholder="例如：特級環保大百壽金" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">商品分類</label>
+                                    <input type="text" id="pCat" list="catDatalist" required placeholder="例如：拜神明、拜祖先..." class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs">
+                                    <datalist id="catDatalist"></datalist>
+                                </div>
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">商品標籤 BADGE (可選)</label>
+                                    <input type="text" id="pBadge" placeholder="如：HOT 熱銷、新品、環保少煙" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">參考價格 (僅用於後台試算)</label>
+                                    <input type="number" id="pPrice" min="0" placeholder="例如：150" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">商品簡介</label>
+                                <textarea id="pDesc" rows="2" placeholder="填寫商品的特色說明、適用對象..." class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs"></textarea>
+                            </div>
+
+                            <!-- Image URL input field -->
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">商品圖片公開網址 (網路上 JPG 連結 / 相對路徑)</label>
+                                <input type="text" id="pImageUrl" placeholder="例如：https://i.imgur.com/xxx.jpg 或 images/p001.jpg" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian focus:ring-1 focus:ring-obsidian bg-neutral-50/50 text-xs">
+                                <p class="text-[10px] text-neutral-400 mt-1">💡 填寫 JPG 網路網址或相對路徑（如 `images/p1.jpg`），可保證任何手機與電腦開啟網頁都能看到圖片。</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">或從裝置選取 JPG / PNG 圖檔 (可選擇 1 ~ 3 張)</label>
+                                <input type="file" id="pImages" accept="image/jpeg,image/png,image/webp,image/*" multiple class="w-full text-xs text-neutral-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-obsidian file:text-gold hover:file:bg-black transition cursor-pointer border border-neutral-200 rounded-xl p-1 bg-neutral-50/50">
+                                <div id="pImgPreviews" class="flex gap-2 mt-2 hidden"></div>
+                            </div>
+
+                            <button type="submit" id="submitProdBtn" class="w-full bg-obsidian hover:bg-black text-gold font-medium py-3.5 px-4 rounded-xl transition shadow-sm tracking-widest text-xs border border-gold/20">
+                                <i class="fa-solid fa-plus mr-1.5"></i>確定上傳商品
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Products List Table in Admin -->
+                    <div class="border-t border-neutral-200 pt-5">
+                        <h3 class="font-medium text-obsidian text-sm mb-3 tracking-wider">現有商品管理 (微調順序/修改/刪除)</h3>
+                        <div id="adminProductList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Carousel Banner Management -->
+                <div id="adminTabSlides" class="space-y-6 hidden">
+                    <!-- 🗓️ Worship Calendar Config Form -->
+                    <div class="bg-white p-4 rounded-2xl border border-neutral-200 space-y-3">
+                        <h3 class="font-medium text-obsidian text-sm tracking-wider flex items-center">
+                            <i class="fa-solid fa-calendar-days text-gold mr-2"></i>首頁拜拜農民曆提醒設定
+                        </h3>
+                        <form id="calendarConfigForm" class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">農曆 / 節日小提示</label>
+                                    <input type="text" id="cDateInput" placeholder="例如：即將到來民俗節日" required class="w-full border border-neutral-200 rounded-xl p-2.5 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">按鈕點擊連結之商品分類</label>
+                                    <input type="text" id="cCatInput" list="catDatalist" placeholder="例如：節慶套組" required class="w-full border border-neutral-200 rounded-xl p-2.5 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">祭拜節日大標題</label>
+                                <input type="text" id="cTitleInput" placeholder="例如：🌾 近期重要祭拜：初一十五 / 初二十六 祈福敬拜" required class="w-full border border-neutral-200 rounded-xl p-2.5 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">按鈕顯示文字</label>
+                                <input type="text" id="cBtnTextInput" placeholder="例如：一鍵看適合套組" required class="w-full border border-neutral-200 rounded-xl p-2.5 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                            </div>
+                            <button type="submit" class="w-full bg-obsidian hover:bg-black text-gold font-medium py-2.5 px-4 rounded-xl transition shadow-sm tracking-widest text-xs border border-gold/20">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>儲存農民曆提醒設定
+                            </button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-4 border-b border-neutral-200 pb-2">
+                            <h3 id="slideFormTitle" class="font-medium text-obsidian text-base tracking-wider">新增 / 修改首頁輪播圖</h3>
+                            <button id="cancelSlideEditBtn" type="button" class="text-neutral-400 hover:text-red-500 text-xs hidden flex items-center space-x-1 transition">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>取消編輯</span>
+                            </button>
+                        </div>
+                        <form id="addSlideForm" class="space-y-4">
+                            <input type="hidden" id="editingSlideId" value="">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">標籤 (選填，如：誠心推薦)</label>
+                                    <input type="text" id="sTag" placeholder="熱門特惠" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-neutral-500 mb-1 font-medium text-xs">主要大標題 (選填)</label>
+                                    <input type="text" id="sTitle" placeholder="初一十五拜拜套組" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">副標題 / 詳細簡介 (選填，支援 Enter 換行)</label>
+                                <textarea id="sSubtitle" rows="2" placeholder="精選頂級環保竹漿金紙與天然沉香，&#10;祈求平安順利。" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">點擊跳轉網址 (選填，如 LINE 連結或商品連結)</label>
+                                <input type="url" id="sUrl" placeholder="https://lin.ee/TMJ9dym" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">輪播展示背景 JPG 圖片網址 (公開連結 / 相對路徑)</label>
+                                <input type="text" id="sImageUrl" placeholder="例如：https://i.imgur.com/banner.jpg 或 images/banner.jpg" class="w-full border border-neutral-200 rounded-xl p-3 focus:outline-none focus:border-obsidian bg-neutral-50/50 text-xs mb-2">
+                            </div>
+                            <div>
+                                <label class="block text-neutral-500 mb-1 font-medium text-xs">或從裝置選取 JPG 檔案 (建議尺寸 1200 × 500 px)</label>
+                                <input type="file" id="sImage" accept="image/jpeg,image/png,image/webp,image/*" class="w-full text-xs text-neutral-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-obsidian file:text-gold hover:file:bg-black transition cursor-pointer border border-neutral-200 rounded-xl p-1 bg-neutral-50/50">
+                            </div>
+                            <button type="submit" id="submitSlideBtn" class="w-full bg-obsidian hover:bg-black text-gold font-medium py-3.5 px-4 rounded-xl transition shadow-sm tracking-widest text-xs border border-gold/20">
+                                <i class="fa-solid fa-image mr-1.5"></i>確定儲存輪播 Banner
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="border-t border-neutral-200 pt-5">
+                        <h3 class="font-medium text-obsidian text-sm mb-3 tracking-wider">目前輪播清單 (點擊修改或刪除)</h3>
+                        <div id="adminSlideList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Admin Calculator & Data Backup TAB -->
+                <div id="adminTabTools" class="space-y-6 hidden">
+                    <div class="bg-white p-4 rounded-2xl border border-neutral-200 space-y-3">
+                        <h3 class="font-medium text-obsidian text-sm tracking-wider flex items-center">
+                            <i class="fa-solid fa-calculator text-gold mr-2"></i>LINE 回覆試算計算機
+                        </h3>
+                        <p class="text-xs text-neutral-400 font-light">輸入金額與折扣試算，方便於 LINE 快速回覆顧客。</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] text-neutral-500">商品原總價 ($)</label>
+                                <input type="number" id="calcPrice" placeholder="0" oninput="runCalculator()" class="w-full border border-neutral-200 rounded-xl p-2.5 text-xs bg-neutral-50">
+                            </div>
+                            <div>
+                                <label class="text-[11px] text-neutral-500">運費 / 折扣 ($)</label>
+                                <input type="number" id="calcDiscount" placeholder="0" oninput="runCalculator()" class="w-full border border-neutral-200 rounded-xl p-2.5 text-xs bg-neutral-50">
+                            </div>
+                        </div>
+                        <div class="p-3 bg-gold-light/60 rounded-xl border border-gold/30 flex justify-between items-center text-xs">
+                            <span class="font-medium text-gold-dark">試算總額：</span>
+                            <span id="calcResult" class="font-bold text-obsidian text-sm">$ 0 元</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-neutral-200 space-y-3">
+                        <h3 class="font-medium text-obsidian text-sm tracking-wider flex items-center">
+                            <i class="fa-solid fa-database text-gold mr-2"></i>商品與資料庫 JSON 備份 / 匯入
+                        </h3>
+                        <p class="text-xs text-neutral-400 font-light">將所有商品與輪播公告導出為 JSON 備份檔，換手機或電腦時可一鍵還原。</p>
+                        <div class="flex space-x-2">
+                            <button onclick="exportJsonBackup()" class="w-1/2 bg-obsidian hover:bg-black text-gold py-2.5 rounded-xl transition text-xs font-medium">
+                                <i class="fa-solid fa-download mr-1"></i>下載資料備份檔
+                            </button>
+                            <label class="w-1/2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 py-2.5 rounded-xl transition text-xs font-medium text-center cursor-pointer">
+                                <i class="fa-solid fa-upload mr-1"></i>匯入 JSON 備份檔
+                                <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJsonBackup(event)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restore Default Data Button -->
+                <div class="border-t border-neutral-200 pt-4 flex justify-between items-center">
+                    <span class="text-[11px] text-neutral-400">若顯示異常可重置回預設測試資料</span>
+                    <button id="resetDataBtn" class="text-xs text-red-500 hover:text-red-700 transition font-light flex items-center space-x-1">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>重置預設資料</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification bg-obsidian/90 text-white text-xs py-3 px-6 rounded-full shadow-2xl backdrop-blur-md border border-neutral-700 flex items-center space-x-2.5 tracking-wider font-light">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toastMsg">提示訊息</span>
+    </div>
+
+    <!-- Inquiry Copy Notice Modal -->
+    <div id="copyNoticeModal" class="fixed inset-0 bg-obsidian/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl border border-neutral-200 transform transition-all">
+            <div class="w-14 h-14 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto border border-gold/30">
+                <i class="fa-solid fa-copy text-2xl"></i>
+            </div>
+            <h3 class="text-base font-medium text-obsidian tracking-wider">詢價單已成功複製！</h3>
+            <p class="text-xs text-neutral-500 font-light leading-relaxed">
+                預約詢價內容已複製至您的剪貼簿。<br>即將為您開啟官方 LINE，請直接在對話框「貼上」傳送給客服專員即可。
+            </p>
+            <button id="confirmGoLineBtn" class="w-full bg-[#00B900] hover:bg-[#009900] text-white font-medium text-xs py-3.5 rounded-2xl transition shadow-md flex items-center justify-center tracking-widest">
+                <i class="fa-brands fa-line text-base mr-2"></i>前往官方 LINE 詢問
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const DB_NAME = 'HexinPaperDB';
+        const DB_VERSION = 1;
+        const ADMIN_PASSWORD = '0029hexin';
+        let db = null;
+
+        function copyToClipboard(textToCopy) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                return navigator.clipboard.writeText(textToCopy)
+                    .then(() => true)
+                    .catch(() => fallbackCopy(textToCopy));
+            }
+            return Promise.resolve(fallbackCopy(textToCopy));
+        }
+
+        function fallbackCopy(textToCopy) {
+            try {
+                const el = document.createElement('textarea');
+                el.value = textToCopy;
+                el.setAttribute('readonly', '');
+                el.style.position = 'fixed';
+                el.style.left = '-9999px';
+                el.style.top = '0';
+                el.style.fontSize = '16px';
+                document.body.appendChild(el);
+                
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                el.setSelectionRange(0, 999999);
+                
+                const successful = document.execCommand('copy');
+                document.body.removeChild(el);
+                return successful;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onerror = (e) => reject(e);
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('products')) {
+                        db.createObjectStore('products', { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains('slides')) {
+                        db.createObjectStore('slides', { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        function dbGetAll(storeName) {
+            return new Promise((resolve) => {
+                if (!db) { resolve([]); return; }
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => resolve([]);
+            });
+        }
+
+        function dbSaveAll(storeName, items) {
+            return new Promise((resolve) => {
+                if (!db) { resolve(); return; }
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                store.clear().onsuccess = () => {
+                    items.forEach(item => store.put(item));
+                    resolve();
+                };
+            });
+        }
+
+        const defaultProducts = [
+            { 
+                id: 'P001', 
+                name: '特級大百壽金', 
+                category: '拜神明', 
+                badge: 'HOT 熱銷',
+                price: 150,
+                stock: 50, 
+                description: '祈求平安順利，神明聖誕適用。純手工竹漿製造，環保少煙少灰。', 
+                images: ['https://placehold.co/400x400/FAFAFA/C5A880?text=大百壽金1', 'https://placehold.co/400x400/18181B/C5A880?text=大百壽金2'] 
+            },
+            { 
+                id: 'P002', 
+                name: '頂級福金 (土地公金)', 
+                category: '拜神明', 
+                badge: '熱銷推薦',
+                price: 120,
+                stock: 200, 
+                description: '祭拜福德正神專用，祈求財源廣進、商家開市首選。', 
+                images: ['https://placehold.co/400x400/FAFAFA/C5A880?text=福金'] 
+            },
+            { 
+                id: 'P003', 
+                name: '環保刈金 (四方金)', 
+                category: '拜神明', 
+                badge: '環保少煙',
+                price: 100,
+                stock: 150, 
+                description: '通用型頂級金紙，祭拜神明、地基主、犒軍皆宜。', 
+                images: ['https://placehold.co/400x400/FAFAFA/C5A880?text=刈金'] 
+            },
+            { 
+                id: 'P004', 
+                name: '手工大銀 (祖先金)', 
+                category: '拜祖先', 
+                badge: '傳統手工',
+                price: 130,
+                stock: 100, 
+                description: '祭拜祖先、清明重陽專用，慎終追遠緬懷先人。', 
+                images: ['https://placehold.co/400x400/F5F5F5/71717A?text=大銀'] 
+            },
+            { 
+                id: 'P005', 
+                name: '精選小銀', 
+                category: '拜祖先', 
+                badge: '',
+                price: 90,
+                stock: 120, 
+                description: '祭拜好兄弟、中元普渡、地基主適用。', 
+                images: ['https://placehold.co/400x400/F5F5F5/71717A?text=小銀'] 
+            },
+            { 
+                id: 'P006', 
+                name: '中元普渡澎湃組合包', 
+                category: '節慶套組', 
+                badge: '超值套組',
+                price: 500,
+                stock: 20, 
+                description: '中元拜拜一包搞定，內含各式優質金紙、香燭與普渡旗。', 
+                images: ['https://placehold.co/400x400/18181B/C5A880?text=普渡包1', 'https://placehold.co/400x400/FAFAFA/C5A880?text=普渡包2'] 
+            },
+        ];
+
+        const defaultSlides = [
+            {
+                id: 'S001',
+                tag: '誠心推薦',
+                title: '初一十五拜拜套組',
+                subtitle: '尊榮典雅・一次備齊。精選頂級環保竹漿金紙與天然沉香。',
+                url: 'https://lin.ee/TMJ9dym',
+                image: ''
+            },
+            {
+                id: 'S002',
+                tag: '品質保證',
+                title: '手工環保金紙批發',
+                subtitle: '少煙低碳・誠意不減。符合國家環保標準，純天然原料製作。',
+                url: '',
+                image: ''
+            }
+        ];
+
+        const defaultCalendarConfig = {
+            date: '即將到來民俗節日',
+            title: '🌾 近期重要祭拜：初一十五 / 初二十六 祈福敬拜',
+            btnText: '一鍵看適合套組',
+            cat: '節慶套組'
+        };
+
+        let products = [];
+        let slides = [];
+        let calendarConfig = { ...defaultCalendarConfig };
+        let cart = {};
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cardImageIndexes = {};
+        let currentSlide = 0;
+        let cardAutoRotateTimer = null;
+
+        let lightboxCurrentImages = [];
+        let lightboxCurrentIdx = 0;
+        let lightboxIsCover = false;
+
+        function compressImage(file, maxWidth = 800, quality = 0.75) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cartDrawer')?.classList.add('open');
+            document.getElementById('customOverlay')?.classList.add('active');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer')?.classList.remove('open');
+            document.getElementById('customOverlay')?.classList.remove('active');
+        }
+
+        function openAdminAuthModal() {
+            const authModal = document.getElementById('adminAuthModal');
+            const passInput = document.getElementById('adminPasswordInput');
+            const errorMsg = document.getElementById('adminAuthError');
+            if (authModal) {
+                if (passInput) passInput.value = '';
+                if (errorMsg) errorMsg.classList.add('hidden');
+                authModal.classList.remove('hidden');
+                authModal.classList.add('flex');
+                setTimeout(() => passInput?.focus(), 100);
+            }
+        }
+
+        function closeAdminAuthModal() {
+            const authModal = document.getElementById('adminAuthModal');
+            if (authModal) {
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+            }
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            if(modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            if(modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openLightbox(productId, startIdx = 0) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.images || product.images.length === 0) return;
+            lightboxCurrentImages = product.images;
+            lightboxCurrentIdx = startIdx;
+            updateLightboxView();
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateLightboxView() {
+            const imgEl = document.getElementById('lightboxImg');
+            const captionEl = document.getElementById('lightboxCaption');
+            if (!imgEl) return;
+            imgEl.src = lightboxCurrentImages[lightboxCurrentIdx];
+            if (lightboxIsCover) {
+                imgEl.classList.remove('object-contain');
+                imgEl.classList.add('object-cover', 'w-[80vw]', 'h-[70vh]');
+            } else {
+                imgEl.classList.remove('object-cover', 'w-[80vw]', 'h-[70vh]');
+                imgEl.classList.add('object-contain');
+            }
+            if (captionEl) {
+                captionEl.textContent = `圖片 ${lightboxCurrentIdx + 1} / ${lightboxCurrentImages.length}`;
+            }
+        }
+
+        function closeLightboxModal() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const indicators = document.getElementById('carouselIndicators');
+            if (!track || !indicators) return;
+
+            track.innerHTML = '';
+            indicators.innerHTML = '';
+
+            if (slides.length === 0) {
+                track.innerHTML = `
+                    <div class="carousel-slide bg-obsidian text-white p-8 flex flex-col justify-center items-center text-center">
+                        <span class="text-gold text-xs tracking-[0.3em] uppercase mb-2">HEXIN PAPER</span>
+                        <h2 class="text-xl font-light tracking-widest text-gold mb-2">合鑫紙業 誠心服務</h2>
+                    </div>
+                `;
+                return;
+            }
+
+            slides.forEach((slide, idx) => {
+                const slideEl = document.createElement('div');
+                slideEl.className = 'carousel-slide relative flex flex-col justify-center items-center text-center p-6 overflow-hidden';
+
+                const hasText = Boolean(slide.tag || slide.title || slide.subtitle || slide.url);
+
+                if (slide.image) {
+                    if (hasText) {
+                        slideEl.style.backgroundImage = `linear-gradient(rgba(18, 18, 18, 0.65), rgba(18, 18, 18, 0.75)), url(${slide.image})`;
+                    } else {
+                        slideEl.style.backgroundImage = `url(${slide.image})`;
+                    }
+                    slideEl.style.backgroundSize = 'cover';
+                    slideEl.style.backgroundPosition = 'center';
+                } else {
+                    slideEl.className += ' bg-gradient-to-br from-obsidian via-obsidian-light to-neutral-900';
+                }
+
+                const tagHtml = slide.tag ? `<span class="inline-block px-3 py-1 bg-gold/20 text-gold border border-gold/40 text-[10px] rounded-full tracking-[0.2em] font-light uppercase mb-1">${slide.tag}</span>` : '';
+                const titleHtml = slide.title ? `<h2 class="text-xl sm:text-3xl font-light tracking-[0.25em] text-white leading-tight">${slide.title}</h2>` : '';
+                const subtitleHtml = slide.subtitle ? `<p class="text-xs sm:text-sm text-neutral-300 font-light tracking-wider max-w-lg mx-auto leading-relaxed whitespace-pre-line">${slide.subtitle}</p>` : '';
+                const urlBtnHtml = slide.url ? `
+                    <a href="${slide.url}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center space-x-2 bg-gold/90 hover:bg-gold text-obsidian text-xs px-5 py-2.5 rounded-full font-normal tracking-widest transition shadow-lg">
+                        <span>前往瞭解</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                ` : '';
+
+                if (hasText) {
+                    slideEl.innerHTML = `
+                        <div class="relative z-10 max-w-2xl text-white space-y-2">
+                            ${tagHtml}
+                            ${titleHtml}
+                            ${subtitleHtml}
+                            ${urlBtnHtml}
+                        </div>
+                    `;
+                } else if (slide.url) {
+                    slideEl.innerHTML = `
+                        <a href="${slide.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full z-10" aria-label="Banner Link"></a>
+                    `;
+                }
+
+                track.appendChild(slideEl);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'bg-gold w-6' : 'bg-white/40 w-2'}`;
+                dot.onclick = () => goToSlide(idx);
+                indicators.appendChild(dot);
+            });
+
+            updateCarouselTransform();
+        }
+
+        function updateCarouselTransform() {
+            const track = document.getElementById('carouselTrack');
+            if (!track) return;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            const indicators = document.getElementById('carouselIndicators');
+            if (indicators) {
+                Array.from(indicators.children).forEach((dot, idx) => {
+                    dot.className = idx === currentSlide ? 'h-2 rounded-full transition-all duration-300 bg-gold w-6' : 'h-2 rounded-full transition-all duration-300 bg-white/40 w-2';
+                });
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateCarouselTransform();
+        }
+
+        function nextCarouselSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarouselTransform();
+        }
+
+        function prevCarouselSlide() {
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateCarouselTransform();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryContainer');
+            const datalist = document.getElementById('catDatalist');
+            if (!container) return;
+
+            const catsSet = new Set();
+            products.forEach(p => {
+                if (p.category && p.category.trim()) catsSet.add(p.category.trim());
+            });
+            const categories = Array.from(catsSet);
+
+            if (datalist) {
+                datalist.innerHTML = '';
+                categories.forEach(cat => {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    datalist.appendChild(opt);
+                });
+            }
+
+            container.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = `px-5 py-2 rounded-full text-xs font-light tracking-widest transition-all duration-300 border ${
+                currentCategory === 'all'
+                    ? 'bg-obsidian text-gold border-obsidian shadow-md'
+                    : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400'
+            }`;
+            allBtn.textContent = '全部商品';
+            allBtn.onclick = () => filterCategory('all');
+            container.appendChild(allBtn);
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-5 py-2 rounded-full text-xs font-light tracking-widest transition-all duration-300 border ${
+                    currentCategory === cat
+                        ? 'bg-obsidian text-gold border-obsidian shadow-md'
+                        : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400'
+                }`;
+                btn.textContent = cat;
+                btn.onclick = () => filterCategory(cat);
+                container.appendChild(btn);
+            });
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let filtered = currentCategory === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(q) || 
+                    (p.description && p.description.toLowerCase().includes(q)) ||
+                    (p.category && p.category.toLowerCase().includes(q))
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center text-neutral-400 font-light py-16 space-y-2">
+                        <i class="fa-solid fa-box-open text-4xl text-neutral-300 mb-2"></i>
+                        <p class="text-xs tracking-wider">查無符合條件的商品，歡迎調整關鍵字或分類</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(product => {
+                const images = product.images && product.images.length > 0 
+                    ? product.images 
+                    : ['https://placehold.co/400x400/FAFAFA/C5A880?text=無圖片'];
+                
+                if (cardImageIndexes[product.id] === undefined) {
+                    cardImageIndexes[product.id] = 0;
+                }
+                const activeImgIdx = cardImageIndexes[product.id];
+                const currentImgUrl = images[activeImgIdx] || images[0];
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:border-neutral-300 transition-all duration-500 flex flex-col group';
+                
+                let dotsHtml = '';
+                if (images.length > 1) {
+                    dotsHtml = `<div id="dots-${product.id}" class="absolute bottom-2.5 left-1/2 transform -translate-x-1/2 flex space-x-1.5 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full z-10">`;
+                    images.forEach((_, idx) => {
+                        const isActive = idx === activeImgIdx;
+                        dotsHtml += `<button onclick="switchCardImage('${product.id}', ${idx}, event)" aria-label="Switch image" class="img-dot h-1.5 rounded-full transition-all duration-300 ${isActive ? 'active bg-gold w-4' : 'bg-white/60 w-1.5'}"></button>`;
+                    });
+                    dotsHtml += `</div>`;
+                }
+
+                // Product Badge Tag
+                const badgeHtml = product.badge ? `
+                    <span class="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-medium tracking-wider px-2.5 py-0.5 rounded-md shadow-md z-10 uppercase">
+                        ${product.badge}
+                    </span>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-neutral-50 cursor-pointer" onclick="openLightbox('${product.id}', cardImageIndexes['${product.id}'] || 0)">
+                        ${badgeHtml}
+                        <img id="prod-img-${product.id}" src="${currentImgUrl}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x400/FAFAFA/C5A880?text=合鑫紙業';">
+                        <span class="absolute bottom-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition z-10 flex items-center">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>放大看圖
+                        </span>
+                        ${dotsHtml}
+                        <span class="absolute top-3 right-3 bg-obsidian/90 backdrop-blur text-gold text-[10px] font-light tracking-widest px-3 py-1 rounded-full shadow-md border border-gold/30 uppercase z-10">
+                            ${product.category || '一般'}
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-normal text-obsidian text-base mb-1.5 tracking-wider">${product.name}</h3>
+                        <p class="text-xs text-neutral-400 mb-4 flex-grow line-clamp-2 font-light leading-relaxed tracking-wide">${product.description || '精選品質禮俗商品'}</p>
+                        
+                        <div class="flex justify-between items-end mt-auto pt-3 border-t border-neutral-100">
+                            <div>
+                                <span class="text-gold-dark font-medium text-xs tracking-wide flex items-center">
+                                    <i class="fa-brands fa-line text-sm text-[#00B900] mr-1"></i>LINE 專屬報價
+                                </span>
+                            </div>
+                            <button onclick="addToCart('${product.id}')" 
+                                class="bg-obsidian hover:bg-gold hover:text-obsidian text-white px-3.5 py-2 rounded-xl transition-all duration-300 flex items-center space-x-1.5 shadow-md text-xs font-light tracking-wider">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                <span>選購</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            startAutoCardRotation();
+        }
+
+        function startAutoCardRotation() {
+            if (cardAutoRotateTimer) clearInterval(cardAutoRotateTimer);
+            cardAutoRotateTimer = setInterval(() => {
+                products.forEach(product => {
+                    if (product.images && product.images.length > 1) {
+                        const currentIdx = cardImageIndexes[product.id] || 0;
+                        const nextIdx = (currentIdx + 1) % product.images.length;
+                        switchCardImage(product.id, nextIdx);
+                    }
+                });
+            }, 3500);
+        }
+
+        function switchCardImage(productId, idx, event) {
+            if (event) event.stopPropagation();
+            cardImageIndexes[productId] = idx;
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.images) return;
+
+            const imgEl = document.getElementById(`prod-img-${productId}`);
+            if (imgEl && product.images[idx]) {
+                imgEl.src = product.images[idx];
+            }
+
+            const dotsContainer = document.getElementById(`dots-${productId}`);
+            if (dotsContainer) {
+                Array.from(dotsContainer.children).forEach((dotBtn, i) => {
+                    dotBtn.className = i === idx ? 'img-dot h-1.5 rounded-full transition-all duration-300 active bg-gold w-4' : 'img-dot h-1.5 rounded-full transition-all duration-300 bg-white/60 w-1.5';
+                });
+            }
+        }
+
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const currentQty = cart[productId] || 0;
+            cart[productId] = currentQty + 1;
+            showToast(`已新增 ${product.name} 至詢價單`);
+            updateCartUI();
+        };
+
+        window.updateQuantity = function(productId, delta) {
+            if (!cart[productId]) return;
+            const newCount = cart[productId] + delta;
+            if (newCount <= 0) {
+                delete cart[productId];
+            } else {
+                cart[productId] = newCount;
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCountEl = document.getElementById('cartCount');
+            const cartCountFloating = document.getElementById('cartCountFloating');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (!cartItemsContainer || !cartCountEl || !checkoutBtn) return;
+
+            const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
+            cartCountEl.textContent = totalCount;
+            if (cartCountFloating) cartCountFloating.textContent = totalCount;
+
+            cartItemsContainer.innerHTML = '';
+
+            if (totalCount === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center text-neutral-400 my-20 space-y-3" id="emptyCartMsg">
+                        <i class="fa-solid fa-basket-shopping text-5xl text-neutral-200"></i>
+                        <p class="font-light text-xs tracking-wider">購物車內目前沒有商品</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+
+            Object.keys(cart).forEach(id => {
+                const product = products.find(p => p.id === id);
+                if (!product) return;
+                const qty = cart[id];
+                const itemImg = product.images && product.images[0] ? product.images[0] : 'https://placehold.co/100x100';
+
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex items-center space-x-3 p-3 bg-neutral-50 rounded-2xl border border-neutral-100 shadow-sm';
+                itemEl.innerHTML = `
+                    <img src="${itemImg}" alt="${product.name}" class="w-14 h-14 object-cover rounded-xl border border-neutral-200" onerror="this.onerror=null; this.src='https://placehold.co/100x100?text=合鑫';">
+                    <div class="flex-grow min-w-0">
+                        <h4 class="text-xs font-medium text-obsidian truncate tracking-wider">${product.name}</h4>
+                        <p class="text-[10px] text-gold-dark mt-0.5 tracking-wide">LINE 專屬報價</p>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white border border-neutral-200 rounded-xl px-2 py-1">
+                        <button onclick="updateQuantity('${id}', -1)" class="text-neutral-500 hover:text-obsidian p-1 text-xs transition" aria-label="Decrease quantity">
+                            <i class="fa-solid fa-minus text-[10px]"></i>
+                        </button>
+                        <span class="text-xs font-medium w-5 text-center text-obsidian">${qty}</span>
+                        <button onclick="updateQuantity('${id}', 1)" class="text-neutral-500 hover:text-obsidian p-1 text-xs transition" aria-label="Increase quantity">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+        }
+
+        function renderAdminProductList() {
+            const list = document.getElementById('adminProductList');
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (products.length === 0) {
+                list.innerHTML = '<p class="text-xs text-neutral-400 py-2">目前沒有商品</p>';
+                return;
+            }
+
+            products.forEach((p, idx) => {
+                const isFirst = idx === 0;
+                const isLast = idx === products.length - 1;
+
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-3 bg-neutral-50 rounded-xl border border-neutral-200 text-xs';
+                item.innerHTML = `
+                    <div class="flex items-center space-x-2 sm:space-x-3 truncate">
+                        <div class="flex flex-col space-y-1 flex-shrink-0">
+                            <button onclick="moveProduct(${idx}, -1)" ${isFirst ? 'disabled class="opacity-20 cursor-not-allowed text-neutral-400"' : 'class="text-neutral-600 hover:text-gold p-0.5 transition"'} title="上移順序">
+                                <i class="fa-solid fa-chevron-up text-[10px]"></i>
+                            </button>
+                            <button onclick="moveProduct(${idx}, 1)" ${isLast ? 'disabled class="opacity-20 cursor-not-allowed text-neutral-400"' : 'class="text-neutral-600 hover:text-gold p-0.5 transition"'} title="下移順序">
+                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                        </div>
+                        <img src="${p.images && p.images[0] ? p.images[0] : 'https://placehold.co/100x100'}" class="w-10 h-10 object-cover rounded-lg border border-neutral-200 flex-shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/100x100?text=圖片';">
+                        <div class="truncate">
+                            <p class="font-medium text-obsidian truncate">${p.name}</p>
+                            <p class="text-[10px] text-neutral-400">${p.category || '未分類'} | 標籤: ${p.badge || '無'} | 參考價: $${p.price || 0}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1 flex-shrink-0 ml-2">
+                        <button onclick="editProduct('${p.id}')" class="text-gold-dark hover:text-obsidian bg-gold/10 hover:bg-gold/20 px-2.5 py-1.5 rounded-lg transition text-xs flex items-center">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>編輯
+                        </button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-red-500 hover:text-red-700 p-2 transition" title="刪除商品">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        async function moveProduct(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= products.length) return;
+            const temp = products[index];
+            products[index] = products[targetIndex];
+            products[targetIndex] = temp;
+            await dbSaveAll('products', products);
+            renderProducts();
+            renderAdminProductList();
+            showToast('已更新商品展示順序');
+        }
+
+        window.moveProduct = moveProduct;
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('editingProdId').value = product.id;
+            document.getElementById('pName').value = product.name || '';
+            document.getElementById('pCat').value = product.category || '';
+            document.getElementById('pBadge').value = product.badge || '';
+            document.getElementById('pPrice').value = product.price || 0;
+            document.getElementById('pDesc').value = product.description || '';
+            document.getElementById('pImageUrl').value = (product.images && product.images[0] && !product.images[0].startsWith('data:')) ? product.images[0] : '';
+
+            document.getElementById('formTitle').textContent = `編輯商品 (ID: ${product.id})`;
+            document.getElementById('submitProdBtn').innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i>保存商品修改`;
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            const container = document.getElementById('pImgPreviews');
+            if (container) {
+                container.innerHTML = '';
+                if (product.images && product.images.length > 0) {
+                    container.classList.remove('hidden');
+                    product.images.forEach(imgUrl => {
+                        const img = document.createElement('img');
+                        img.src = imgUrl;
+                        img.className = 'w-12 h-12 object-cover rounded-lg border border-neutral-200';
+                        container.appendChild(img);
+                    });
+                }
+            }
+
+            document.getElementById('addProductForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetProductForm() {
+            document.getElementById('editingProdId').value = '';
+            document.getElementById('addProductForm').reset();
+            document.getElementById('formTitle').textContent = '新增 / 上架商品';
+            document.getElementById('submitProdBtn').innerHTML = `<i class="fa-solid fa-plus mr-1.5"></i>確定上傳商品`;
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            document.getElementById('pImgPreviews').classList.add('hidden');
+            document.getElementById('pImgPreviews').innerHTML = '';
+        }
+
+        async function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            delete cart[id];
+            await dbSaveAll('products', products);
+            renderCategories();
+            renderProducts();
+            renderAdminProductList();
+            updateCartUI();
+            showToast('商品已刪除');
+        }
+
+        function renderAdminSlideList() {
+            const list = document.getElementById('adminSlideList');
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (slides.length === 0) {
+                list.innerHTML = '<p class="text-xs text-neutral-400 py-2">目前沒有輪播圖</p>';
+                return;
+            }
+
+            slides.forEach(s => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-3 bg-neutral-50 rounded-xl border border-neutral-200 text-xs';
+                item.innerHTML = `
+                    <div class="truncate">
+                        <p class="font-medium text-obsidian truncate">[${s.tag || '輪播'}] ${s.title || '無標題 Banner'}</p>
+                        <p class="text-[10px] text-neutral-400 truncate">${s.subtitle || (s.url ? s.url : '圖片 Banner')}</p>
+                    </div>
+                    <div class="flex items-center space-x-1 flex-shrink-0 ml-2">
+                        <button onclick="editSlide('${s.id}')" class="text-gold-dark hover:text-obsidian bg-gold/10 hover:bg-gold/20 px-2.5 py-1.5 rounded-lg transition text-xs flex items-center">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>編輯
+                        </button>
+                        <button onclick="deleteSlide('${s.id}')" class="text-red-500 hover:text-red-700 p-2 transition" title="刪除輪播">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function editSlide(id) {
+            const slide = slides.find(s => s.id === id);
+            if (!slide) return;
+
+            document.getElementById('editingSlideId').value = slide.id;
+            document.getElementById('sTag').value = slide.tag || '';
+            document.getElementById('sTitle').value = slide.title || '';
+            document.getElementById('sSubtitle').value = slide.subtitle || '';
+            document.getElementById('sUrl').value = slide.url || '';
+            document.getElementById('sImageUrl').value = (slide.image && !slide.image.startsWith('data:')) ? slide.image : '';
+
+            const slideFormTitle = document.getElementById('slideFormTitle');
+            if (slideFormTitle) slideFormTitle.textContent = `編輯輪播 Banner (ID: ${slide.id})`;
+            const submitBtn = document.getElementById('submitSlideBtn');
+            if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i>保存輪播修改`;
+            const cancelBtn = document.getElementById('cancelSlideEditBtn');
+            if (cancelBtn) cancelBtn.classList.remove('hidden');
+
+            document.getElementById('addSlideForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetSlideForm() {
+            document.getElementById('editingSlideId').value = '';
+            document.getElementById('addSlideForm').reset();
+            const slideFormTitle = document.getElementById('slideFormTitle');
+            if (slideFormTitle) slideFormTitle.textContent = '新增 / 修改首頁輪播圖';
+            const submitBtn = document.getElementById('submitSlideBtn');
+            if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-image mr-1.5"></i>確定儲存輪播 Banner`;
+            const cancelBtn = document.getElementById('cancelSlideEditBtn');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+        }
+
+        async function deleteSlide(id) {
+            slides = slides.filter(s => s.id !== id);
+            await dbSaveAll('slides', slides);
+            renderCarousel();
+            renderAdminSlideList();
+            showToast('輪播圖已刪除');
+        }
+
+        function switchAdminTab(tabName) {
+            const prodTab = document.getElementById('adminTabProducts');
+            const slideTab = document.getElementById('adminTabSlides');
+            const toolsTab = document.getElementById('adminTabTools');
+
+            const prodBtn = document.getElementById('tabProdBtn');
+            const slideBtn = document.getElementById('tabSlideBtn');
+            const toolsBtn = document.getElementById('tabToolsBtn');
+
+            if (prodTab) prodTab.classList.add('hidden');
+            if (slideTab) slideTab.classList.add('hidden');
+            if (toolsTab) toolsTab.classList.add('hidden');
+
+            const inactiveClass = 'px-4 py-2.5 rounded-t-xl text-neutral-400 hover:text-obsidian tracking-wider whitespace-nowrap';
+            const activeClass = 'px-4 py-2.5 rounded-t-xl bg-white border-t border-x border-neutral-200 text-obsidian tracking-wider whitespace-nowrap font-medium';
+
+            if (prodBtn) prodBtn.className = inactiveClass;
+            if (slideBtn) slideBtn.className = inactiveClass;
+            if (toolsBtn) toolsBtn.className = inactiveClass;
+
+            if (tabName === 'products') {
+                if (prodTab) prodTab.classList.remove('hidden');
+                if (prodBtn) prodBtn.className = activeClass;
+            } else if (tabName === 'slides') {
+                if (slideTab) slideTab.classList.remove('hidden');
+                if (slideBtn) slideBtn.className = activeClass;
+            } else if (tabName === 'tools') {
+                if (toolsTab) toolsTab.classList.remove('hidden');
+                if (toolsBtn) toolsBtn.className = activeClass;
+            }
+        }
+
+        function runCalculator() {
+            const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+            const discount = parseFloat(document.getElementById('calcDiscount').value) || 0;
+            const res = Math.max(0, price - discount);
+            document.getElementById('calcResult').textContent = `$ ${res.toLocaleString()} 元`;
+        }
+
+        function renderCalendarView() {
+            const dateEl = document.getElementById('calendarLunarDate');
+            const titleEl = document.getElementById('calendarEventName');
+            const btnTextEl = document.getElementById('calendarBtnText');
+            const dateInput = document.getElementById('cDateInput');
+            const titleInput = document.getElementById('cTitleInput');
+            const btnTextInput = document.getElementById('cBtnTextInput');
+            const catInput = document.getElementById('cCatInput');
+
+            if (dateEl) dateEl.textContent = calendarConfig.date || defaultCalendarConfig.date;
+            if (titleEl) titleEl.textContent = calendarConfig.title || defaultCalendarConfig.title;
+            if (btnTextEl) btnTextEl.textContent = calendarConfig.btnText || defaultCalendarConfig.btnText;
+
+            if (dateInput) dateInput.value = calendarConfig.date || defaultCalendarConfig.date;
+            if (titleInput) titleInput.value = calendarConfig.title || defaultCalendarConfig.title;
+            if (btnTextInput) btnTextInput.value = calendarConfig.btnText || defaultCalendarConfig.btnText;
+            if (catInput) catInput.value = calendarConfig.cat || defaultCalendarConfig.cat;
+        }
+
+        window.onCalendarBtnClick = function() {
+            filterCategory(calendarConfig.cat || '節慶套組');
+        };
+
+        function exportJsonBackup() {
+            const data = { products, slides, calendarConfig, exportAt: new Date().toISOString() };
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `HexinPaper_Backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('備份檔已成功下載');
+        }
+
+        function importJsonBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.products && Array.isArray(parsed.products)) {
+                        products = parsed.products;
+                        await dbSaveAll('products', products);
+                    }
+                    if (parsed.slides && Array.isArray(parsed.slides)) {
+                        slides = parsed.slides;
+                        await dbSaveAll('slides', slides);
+                    }
+                    if (parsed.calendarConfig) {
+                        calendarConfig = parsed.calendarConfig;
+                        localStorage.setItem('hexin_calendar_config', JSON.stringify(calendarConfig));
+                    }
+                    renderCalendarView();
+                    renderCarousel();
+                    renderCategories();
+                    renderProducts();
+                    renderAdminProductList();
+                    renderAdminSlideList();
+                    showToast('資料備份已成功匯入還原！');
+                } catch(err) {
+                    showToast('匯入失敗，請確認檔案格式是否正確');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        async function loadProductsAndSlides() {
+            try {
+                await initDB();
+                const dbProds = await dbGetAll('products');
+                if (dbProds && dbProds.length > 0) {
+                    products = dbProds;
+                } else {
+                    products = [...defaultProducts];
+                    await dbSaveAll('products', products);
+                }
+
+                const dbSlides = await dbGetAll('slides');
+                if (dbSlides && dbSlides.length > 0) {
+                    slides = dbSlides;
+                } else {
+                    slides = [...defaultSlides];
+                    await dbSaveAll('slides', slides);
+                }
+            } catch(e) {
+                products = [...defaultProducts];
+                slides = [...defaultSlides];
+            }
+
+            const savedCal = localStorage.getItem('hexin_calendar_config');
+            if (savedCal) {
+                try {
+                    calendarConfig = JSON.parse(savedCal);
+                } catch(e) {
+                    calendarConfig = { ...defaultCalendarConfig };
+                }
+            }
+
+            renderCalendarView();
+            renderCarousel();
+            renderCategories();
+            renderProducts();
+            renderAdminProductList();
+            renderAdminSlideList();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('cartBtn')?.addEventListener('click', openCartDrawer);
+            document.getElementById('cartBtnFloating')?.addEventListener('click', openCartDrawer);
+            document.getElementById('closeCart')?.addEventListener('click', closeCartDrawer);
+            document.getElementById('customOverlay')?.addEventListener('click', () => {
+                closeCartDrawer();
+                closeAdminModal();
+                closeAdminAuthModal();
+            });
+
+            // Search input listener
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            
+            searchInput?.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                if (searchQuery) {
+                    clearSearchBtn?.classList.remove('hidden');
+                } else {
+                    clearSearchBtn?.classList.add('hidden');
+                }
+                renderProducts();
+            });
+
+            clearSearchBtn?.addEventListener('click', () => {
+                if (searchInput) searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderProducts();
+            });
+
+            // Admin password auth
+            document.getElementById('adminBtnHidden')?.addEventListener('click', openAdminAuthModal);
+            document.getElementById('closeAdminAuth')?.addEventListener('click', closeAdminAuthModal);
+            document.getElementById('adminAuthForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const passInput = document.getElementById('adminPasswordInput');
+                const errorMsg = document.getElementById('adminAuthError');
+                if (passInput && passInput.value === ADMIN_PASSWORD) {
+                    closeAdminAuthModal();
+                    openAdminModal();
+                    showToast('管理員驗證成功');
+                } else {
+                    if (errorMsg) errorMsg.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('closeAdmin')?.addEventListener('click', closeAdminModal);
+            document.getElementById('cancelEditBtn')?.addEventListener('click', resetProductForm);
+
+            // Lightbox
+            document.getElementById('closeLightbox')?.addEventListener('click', closeLightboxModal);
+            document.getElementById('lightboxPrev')?.addEventListener('click', () => {
+                if (lightboxCurrentImages.length === 0) return;
+                lightboxCurrentIdx = (lightboxCurrentIdx - 1 + lightboxCurrentImages.length) % lightboxCurrentImages.length;
+                updateLightboxView();
+            });
+            document.getElementById('lightboxNext')?.addEventListener('click', () => {
+                if (lightboxCurrentImages.length === 0) return;
+                lightboxCurrentIdx = (lightboxCurrentIdx + 1) % lightboxCurrentImages.length;
+                updateLightboxView();
+            });
+            document.getElementById('toggleFitBtn')?.addEventListener('click', () => {
+                lightboxIsCover = !lightboxIsCover;
+                updateLightboxView();
+            });
+
+            // Carousel controls
+            document.getElementById('prevSlide')?.addEventListener('click', prevCarouselSlide);
+            document.getElementById('nextSlide')?.addEventListener('click', nextCarouselSlide);
+
+            setInterval(nextCarouselSlide, 10000);
+
+            document.getElementById('pImages')?.addEventListener('change', async (e) => {
+                const container = document.getElementById('pImgPreviews');
+                if (!container) return;
+                container.innerHTML = '';
+                if (!e.target.files || e.target.files.length === 0) return;
+                container.classList.remove('hidden');
+                const files = Array.from(e.target.files).slice(0, 3);
+                for (const file of files) {
+                    const compressed = await compressImage(file, 200, 0.7);
+                    const img = document.createElement('img');
+                    img.src = compressed;
+                    img.className = 'w-12 h-12 object-cover rounded-lg border border-neutral-200';
+                    container.appendChild(img);
+                }
+            });
+
+            // Checkout action
+            document.getElementById('checkoutBtn')?.addEventListener('click', async () => {
+                if (Object.keys(cart).length === 0) return;
+
+                let orderText = "【合鑫紙業 預約詢價單】\n\n";
+                orderText += "聯絡人姓名： \n";
+                orderText += "聯絡電話：\n";
+                orderText += "====================== \n\n";
+
+                const itemLines = [];
+                Object.keys(cart).forEach(id => {
+                    const product = products.find(p => p.id === id);
+                    if (product) {
+                        const qty = cart[id];
+                        itemLines.push(`• ${product.name}  x ${qty}`);
+                    }
+                });
+                orderText += itemLines.join("\n");
+
+                const copied = await copyToClipboard(orderText);
+                if (copied) {
+                    const copyNoticeModal = document.getElementById('copyNoticeModal');
+                    if (copyNoticeModal) {
+                        copyNoticeModal.classList.remove('hidden');
+                        copyNoticeModal.classList.add('flex');
+                    }
+
+                    const confirmGoLineBtn = document.getElementById('confirmGoLineBtn');
+                    if (confirmGoLineBtn) {
+                        confirmGoLineBtn.onclick = () => {
+                            copyNoticeModal.classList.add('hidden');
+                            copyNoticeModal.classList.remove('flex');
+                            window.open('https://lin.ee/TMJ9dym', '_blank');
+                            cart = {};
+                            updateCartUI();
+                            closeCartDrawer();
+                        };
+                    }
+                } else {
+                    showToast("複製失敗，請允許剪貼簿權限");
+                }
+            });
+
+            // Add or Edit Product form
+            document.getElementById('addProductForm')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const editId = document.getElementById('editingProdId').value;
+                const name = document.getElementById('pName').value.trim();
+                const cat = document.getElementById('pCat').value.trim();
+                const badge = document.getElementById('pBadge').value.trim();
+                const price = parseFloat(document.getElementById('pPrice').value) || 0;
+                const desc = document.getElementById('pDesc').value.trim();
+                const imageUrl = document.getElementById('pImageUrl').value.trim();
+                const fileInput = document.getElementById('pImages');
+
+                let compressedImages = [];
+
+                if (imageUrl) {
+                    compressedImages.push(imageUrl);
+                }
+
+                if (fileInput.files && fileInput.files.length > 0) {
+                    showToast('正在優化圖片品質...');
+                    const files = Array.from(fileInput.files).slice(0, 3);
+                    const imagePromises = files.map(file => compressImage(file, 800, 0.75));
+                    const fileResults = await Promise.all(imagePromises);
+                    compressedImages = compressedImages.concat(fileResults);
+                }
+
+                if (editId) {
+                    const prodIndex = products.findIndex(p => p.id === editId);
+                    if (prodIndex !== -1) {
+                        products[prodIndex].name = name;
+                        products[prodIndex].category = cat;
+                        products[prodIndex].badge = badge;
+                        products[prodIndex].price = price;
+                        products[prodIndex].description = desc;
+                        if (compressedImages.length > 0) {
+                            products[prodIndex].images = compressedImages;
+                        }
+                        showToast(`已成功修改商品：${name}`);
+                    }
+                } else {
+                    if (compressedImages.length === 0) {
+                        compressedImages = ['https://placehold.co/400x400/FAFAFA/C5A880?text=' + encodeURIComponent(name)];
+                    }
+
+                    const newProduct = {
+                        id: 'P' + Date.now().toString().slice(-6),
+                        name,
+                        category: cat,
+                        badge,
+                        price,
+                        stock: 100,
+                        description: desc,
+                        images: compressedImages
+                    };
+                    products.unshift(newProduct);
+                    showToast(`已成功上架商品：${name}`);
+                }
+
+                await dbSaveAll('products', products);
+                resetProductForm();
+                renderCategories();
+                renderProducts();
+                renderAdminProductList();
+            });
+
+            // Add or Edit Slide
+            document.getElementById('addSlideForm')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('editingSlideId').value;
+                const tag = document.getElementById('sTag').value.trim();
+                const title = document.getElementById('sTitle').value.trim();
+                const subtitle = document.getElementById('sSubtitle').value.trim();
+                const url = document.getElementById('sUrl').value.trim();
+                const imageUrl = document.getElementById('sImageUrl').value.trim();
+                const fileInput = document.getElementById('sImage');
+
+                let compressedBanner = imageUrl;
+                if (fileInput.files && fileInput.files[0]) {
+                    compressedBanner = await compressImage(fileInput.files[0], 1200, 0.8);
+                }
+
+                if (editId) {
+                    const slideIndex = slides.findIndex(s => s.id === editId);
+                    if (slideIndex !== -1) {
+                        slides[slideIndex].tag = tag;
+                        slides[slideIndex].title = title;
+                        slides[slideIndex].subtitle = subtitle;
+                        slides[slideIndex].url = url;
+                        if (compressedBanner) {
+                            slides[slideIndex].image = compressedBanner;
+                        }
+                        showToast(`已成功修改輪播 Banner`);
+                    }
+                } else {
+                    if (!tag && !title && !subtitle && !compressedBanner) {
+                        showToast('請至少填寫標題內容或上傳一張輪播背景圖');
+                        return;
+                    }
+
+                    const newSlide = {
+                        id: 'S' + Date.now().toString().slice(-6),
+                        tag,
+                        title,
+                        subtitle,
+                        url,
+                        image: compressedBanner
+                    };
+                    slides.unshift(newSlide);
+                    showToast('成功新增輪播公告！');
+                }
+
+                await dbSaveAll('slides', slides);
+                resetSlideForm();
+                renderCarousel();
+                renderAdminSlideList();
+            });
+
+            document.getElementById('cancelSlideEditBtn')?.addEventListener('click', resetSlideForm);
+
+            document.getElementById('calendarConfigForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                calendarConfig.date = document.getElementById('cDateInput').value.trim();
+                calendarConfig.title = document.getElementById('cTitleInput').value.trim();
+                calendarConfig.btnText = document.getElementById('cBtnTextInput').value.trim();
+                calendarConfig.cat = document.getElementById('cCatInput').value.trim();
+
+                localStorage.setItem('hexin_calendar_config', JSON.stringify(calendarConfig));
+                renderCalendarView();
+                showToast('農民曆提醒設定已成功儲存！');
+            });
+
+            // Reset Data Handler
+            document.getElementById('resetDataBtn')?.addEventListener('click', async () => {
+                products = [...defaultProducts];
+                slides = [...defaultSlides];
+                calendarConfig = { ...defaultCalendarConfig };
+                localStorage.removeItem('hexin_calendar_config');
+                await dbSaveAll('products', products);
+                await dbSaveAll('slides', slides);
+
+                renderCalendarView();
+                renderCarousel();
+                renderCategories();
+                renderProducts();
+                renderAdminProductList();
+                renderAdminSlideList();
+                showToast('已重置恢復預設商品與公告');
+                closeAdminModal();
+            });
+
+            loadProductsAndSlides();
+        });
+    </script>
+</body>
+</html>
